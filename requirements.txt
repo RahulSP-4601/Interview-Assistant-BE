@@ -1,0 +1,12 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+python-dotenv==1.0.1
+deepgram-sdk==3.13.14
+openai==1.68.2
+google-generativeai==0.8.4
+supabase==2.14.0
+razorpay==1.4.3
+python-multipart==0.0.21
+websockets==14.2
+pydantic==2.10.4
+httpx==0.28.1
