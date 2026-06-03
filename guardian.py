@@ -120,7 +120,10 @@ def check_mypy() -> bool:
     """Run mypy type checking."""
     log_check("Running Python type checks (mypy)...")
 
-    success, _ = run_command(["mypy", "app/", "--config-file=mypy.ini"], silent=True)
+    venv_mypy = Path("venv/bin/mypy")
+    mypy_cmd = str(venv_mypy) if venv_mypy.exists() else "mypy"
+
+    success, _ = run_command([mypy_cmd, "app/", "--config-file=mypy.ini"], silent=True)
     if success:
         log_pass("Python type checks passed")
     else:
@@ -132,7 +135,10 @@ def check_black() -> bool:
     """Check code formatting with black."""
     log_check("Checking code formatting (black)...")
 
-    success, _ = run_command(["black", "--check", "app/"], silent=True)
+    venv_black = Path("venv/bin/black")
+    black_cmd = str(venv_black) if venv_black.exists() else "black"
+
+    success, _ = run_command([black_cmd, "--check", "app/"], silent=True)
     if success:
         log_pass("Code formatting is correct")
     else:
@@ -144,7 +150,10 @@ def check_tests() -> bool:
     """Run pytest tests."""
     log_check("Running tests (pytest)...")
 
-    success, _ = run_command(["pytest", "tests/", "-v"], silent=True)
+    venv_pytest = Path("venv/bin/pytest")
+    pytest_cmd = str(venv_pytest) if venv_pytest.exists() else "pytest"
+
+    success, _ = run_command([pytest_cmd, "tests/", "-v"], silent=True)
     if success:
         log_pass("All tests passed")
     else:
