@@ -1,0 +1,24 @@
+# Guardian Configuration - Backend
+
+[limits]
+max_file_lines = 500
+max_function_lines = 50
+
+[type_checking]
+python_mypy = true
+
+[linting]
+python_black = true
+python_flake8 = true
+
+[testing]
+backend_pytest = true
+
+[exclusions]
+exclude_paths = [
+    "venv/**",
+    ".venv/**",
+    "__pycache__/**",
+    "migrations/**",
+    "*.pyc"
+]
